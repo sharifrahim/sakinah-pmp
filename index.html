@@ -494,10 +494,10 @@ h1,h2,h3,p,li{overflow-wrap:break-word}
         <button type="button" class="btn btn-outline" id="sendEmail" data-i18n="send_em">Send via Email</button>
       </div>
       <p class="privacy" data-i18n="priv">🔒 Everything you share stays confidential. A mutual NDA is available before you send any sensitive files.</p>
-      <div class="form-ok" id="formOk" data-i18n="ok">Thank you. Your message is ready to send in WhatsApp or your email app. If nothing opened, please write to solver.advisoryservices@gmail.com</div>
+      <div class="form-ok" id="formOk" data-i18n="ok">Thank you. Your message is ready to send in WhatsApp or your email app. If nothing opened, please write to sakinah@solveradvisory.com</div>
     </form>
     <div class="chips">
-      <a href="mailto:solver.advisoryservices@gmail.com">✉ solver.advisoryservices@gmail.com</a>
+      <a href="mailto:sakinah@solveradvisory.com">✉ sakinah@solveradvisory.com</a>
       <a href="https://wa.me/601113138356" target="_blank" rel="noopener">📱 +6011-1313 8356</a>
       <span data-i18n="loc">📍 Across Malaysia (Remote / On-Site)</span>
     </div>
@@ -557,7 +557,7 @@ const T = {
   o0:"Pilih satu…", o1:"Projek Lewat", o2:"Amalan ISO 9001:2015 & SOP", o3:"Konflik Pasukan atau Vendor", o4:"Nasihat Eksekutif",
   choose:"Mohon panggilan sulit. Pilih cara anda ingin menghantar:", send_wa:"Hantar melalui WhatsApp", send_em:"Hantar melalui E-mel",
   priv:"🔒 Semua yang anda kongsi kekal sulit. NDA bersama tersedia sebelum anda menghantar sebarang fail sensitif.",
-  ok:"Terima kasih. Mesej anda sedia dihantar melalui WhatsApp atau aplikasi e-mel anda. Jika tiada yang dibuka, sila tulis ke solver.advisoryservices@gmail.com",
+  ok:"Terima kasih. Mesej anda sedia dihantar melalui WhatsApp atau aplikasi e-mel anda. Jika tiada yang dibuka, sila tulis ke sakinah@solveradvisory.com",
   loc:"📍 Seluruh Malaysia (Jarak Jauh / Di Tapak)",
   legal:"Perkhidmatan Nasihat Pengurusan & Kualiti (Bukan Amalan Kejuruteraan Berkanun BEM)"
  }
@@ -605,7 +605,7 @@ form.addEventListener('submit',e=>{          // WhatsApp (default button / Enter
 });
 document.getElementById('sendEmail').addEventListener('click',()=>{
   if(!form.reportValidity())return;
-  const url='mailto:solver.advisoryservices@gmail.com?subject='+encodeURIComponent('Confidential call request')
+  const url='mailto:sakinah@solveradvisory.com?subject='+encodeURIComponent('Confidential call request')
     +'&body='+encodeURIComponent(buildMsg());
   window.location.href=url;
   done();
