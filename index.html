@@ -1,532 +1,615 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PMP Freelance Project Manager</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solver Advisory | Project Recovery, Conflict &amp; Process Advisory</title>
+<meta name="description" content="Solver Advisory Services: project recovery, PMO and workplace conflict advisory for business leaders across Malaysia, by video call or on-site.">
+<style>
+:root{
+  --navy:#1B365D; --gold:#B68D40; --cta:#0F766E; --cta-dark:#0b5a54;
+  --bg:#F8FAFC; --card:#FFFFFF; --text:#1F2937; --muted:#5b6778; --line:#e3e8ef;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;line-height:1.6;color:var(--text);background:var(--bg)}
+h1,h2,h3{color:var(--navy);line-height:1.2}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 5%}
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-        }
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:68px;max-width:1400px}
+nav .wrap>*{flex-shrink:0}
+nav a,nav button{white-space:nowrap}
+.brand{font-weight:700;font-size:1.05rem;letter-spacing:1.5px;text-decoration:none;color:#fff;white-space:nowrap}
+.brand b{color:var(--gold)}
+.nav-links{display:flex;gap:1.3rem;list-style:none;flex-shrink:1}
+.nav-links a{text-decoration:none;color:#dbe4f0;font-weight:500;font-size:.92rem;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:.7rem}
+.lang{flex:none;display:flex;border:1px solid rgba(255,255,255,.35);border-radius:6px;overflow:hidden}
+.lang button{background:transparent;color:#dbe4f0;border:0;padding:.3rem .65rem;font-size:.8rem;font-weight:600;cursor:pointer}
+.lang button.active{background:var(--gold);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1.6rem;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid transparent;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;font-size:1rem}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.btn-cta{background:var(--cta);color:#fff}
+.btn-cta:hover{background:var(--cta-dark)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn-sm{padding:.5rem 1rem;font-size:.85rem}
 
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.98);
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            z-index: 1000;
-        }
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#142947 100%);color:#fff;padding:130px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+.motto{display:inline-block;color:var(--gold);font-weight:700;letter-spacing:3px;font-size:.78rem;text-transform:uppercase;margin-bottom:1rem}
+.hero h1{color:#fff;font-size:2.8rem;margin-bottom:1.2rem;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.sub{font-size:1.15rem;opacity:.92;margin-bottom:2rem;max-width:560px}
+.cta-row{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.portrait{position:relative;aspect-ratio:4/5;max-width:380px;margin-left:auto;width:100%;border-radius:14px 14px 0 0;background:#1d3a63;border:1px solid rgba(182,141,64,.6);border-bottom:0;overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.portrait .cap{position:absolute;left:0;right:0;bottom:0;padding:1.6rem 1rem .9rem;background:linear-gradient(transparent,rgba(20,41,71,.95));color:#fff;text-align:center}
+.portrait .cap strong{display:block;font-size:1.05rem}
+.portrait .cap span{color:var(--gold);font-size:.82rem;letter-spacing:1px;text-transform:uppercase;font-weight:600}
+.trust-strip{background:#fff;color:var(--navy);border-top:3px solid var(--gold)}
+.trust-strip ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 0;padding:1rem 0}
+.trust-strip li{font-weight:600;font-size:.88rem;padding:0 1.2rem;border-right:1px solid var(--line)}
+.trust-strip li:last-child{border:0}
+.trust-strip li::before{content:"✓ ";color:var(--gold)}
+.trust-bar{background:var(--navy);color:#cfd9e8;text-align:center;font-size:.9rem;padding:.9rem 5%}
+.trust-bar span{color:var(--gold);margin:0 .4rem}
 
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #1a5276;
-        }
+/* Sections */
+section.block{padding:5rem 0}
+section.alt{background:#fff}
+.eyebrow{display:block;text-align:center;color:var(--gold);font-weight:700;letter-spacing:2px;font-size:.78rem;text-transform:uppercase;margin-bottom:.5rem}
+.title{text-align:center;font-size:2rem;margin-bottom:.8rem}
+.title::after{content:"";display:block;width:56px;height:3px;background:var(--gold);margin:1rem auto 0}
+.lead{text-align:center;color:var(--muted);max-width:660px;margin:1rem auto 3rem}
+.grid{display:grid;gap:1.6rem}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.8rem;box-shadow:0 3px 14px rgba(27,54,93,.07);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 26px rgba(27,54,93,.13)}
+.pillar{display:flex;flex-direction:column}
+.pillar p{flex:1}
+.pillar .for{margin-top:1.1rem;padding-top:.8rem;border-top:1px dashed var(--line);color:var(--cta);font-weight:700;font-size:.86rem;text-decoration:none}
+.pillar .for:hover{text-decoration:underline}
+.pillar .ico{width:54px;height:54px;margin-bottom:1rem}
+.pillar h3{font-size:1.08rem;margin-bottom:.6rem}
+.pillar p{color:var(--muted);font-size:.93rem}
 
-        .logo span {
-            color: #2ecc71;
-        }
+/* Symptoms */
+.symptom{display:flex;flex-direction:column;text-decoration:none;color:var(--text);border-left:4px solid var(--gold);cursor:pointer}
+.symptom .q{font-size:2.6rem;line-height:.6;color:var(--gold);font-family:Georgia,serif;height:1.2rem}
+.symptom p{font-size:1.02rem;font-weight:500;color:var(--navy);flex:1;margin:.4rem 0 1rem}
+.symptom .go{color:var(--cta);font-weight:700;font-size:.9rem}
 
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
+/* About */
+.about-grid{max-width:760px;margin:3rem auto 0}
+.about-text p{color:var(--muted);margin-bottom:1rem}
+.philo{background:#eef7f6;border-left:4px solid var(--cta);border-radius:0 8px 8px 0;padding:1rem 1.2rem;margin:1.2rem 0}
+.philo strong{color:var(--navy);display:block;margin-bottom:.2rem}
+.philo p{margin:0;color:var(--text);font-size:.95rem}
+.spec-h{color:var(--navy)!important;font-weight:700;margin-bottom:.5rem!important}
+.specs{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.specs li{background:#f3ecdc;color:#7d5f22;font-weight:600;font-size:.85rem;padding:.35rem .9rem;border-radius:16px}
+.creds{list-style:none;margin-top:1rem}
+.creds li{padding:.55rem 0 .55rem 1.6rem;position:relative;font-size:.95rem;border-bottom:1px solid var(--line)}
+.creds li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+.creds b{color:var(--navy)}
+.xp{display:grid;gap:1rem}
+.xp .card{padding:1.2rem 1.4rem}
+.xp h3{font-size:1rem;margin-bottom:.2rem}
+.xp .yrs{color:var(--gold);font-weight:700;font-size:.85rem}
+.xp p{color:var(--muted);font-size:.9rem;margin-top:.3rem}
 
-        nav a {
-            text-decoration: none;
-            color: #555;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
+/* Track record */
+.metric{text-align:center}
+.metric .big{font-size:2.6rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:.6rem}
+.metric h3{font-size:1.05rem;margin-bottom:.5rem}
+.metric p{color:var(--muted);font-size:.93rem}
+.sub-h{text-align:center;color:var(--navy);font-size:1.2rem;margin:3.5rem 0 .3rem}
+.sub-note{text-align:center;color:var(--muted);font-size:.88rem;margin-bottom:1.6rem}
+.case .sector{display:inline-block;background:#f3ecdc;color:#7d5f22;font-weight:600;font-size:.78rem;padding:.2rem .7rem;border-radius:14px;margin-bottom:.8rem}
+.case h3{font-size:1.05rem;margin-bottom:.5rem}
+.case p{color:var(--muted);font-size:.92rem;margin-bottom:.8rem}
+.case .out{border-top:1px dashed var(--line);padding-top:.8rem;color:var(--text);font-size:.92rem}
+.case .out b{color:var(--cta)}
 
-        nav a:hover {
-            color: #1a5276;
-        }
+/* Tiers */
+.tier{display:flex;flex-direction:column;position:relative}
+.tier .tag{color:var(--gold);font-weight:700;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase}
+.tier h3{font-size:1.3rem;margin:.3rem 0 .2rem}
+.tier .dur{display:inline-block;background:#f3ecdc;color:#7d5f22;font-weight:600;font-size:.8rem;padding:.2rem .7rem;border-radius:14px;margin-bottom:1rem;align-self:flex-start}
+.tier p{color:var(--muted);flex:1;margin-bottom:1.2rem}
+.tier .note{font-size:.85rem;color:var(--cta);font-weight:600;border-top:1px dashed var(--line);padding-top:.8rem;margin-bottom:1.2rem}
+.tier.featured{border:2px solid var(--gold);transform:translateY(-8px)}
+.tier.featured:hover{transform:translateY(-12px)}
+.tier .start{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fff;font-weight:700;font-size:.75rem;letter-spacing:1px;text-transform:uppercase;padding:.25rem .9rem;border-radius:14px;white-space:nowrap}
+.tier .btn{align-self:stretch}
+.btn-outline{border-color:var(--navy);color:var(--navy);background:transparent}
+.btn-outline:hover{background:var(--navy);color:#fff}
 
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            background: linear-gradient(135deg, #1a5276 0%, #2c3e50 100%);
-            display: flex;
-            align-items: center;
-            padding: 0 10%;
-            color: white;
-        }
+/* FAQ */
+.faq{max-width:760px;margin:0 auto}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:1rem 1.3rem;margin-bottom:.8rem}
+summary{font-weight:600;color:var(--navy);cursor:pointer}
+details p{margin-top:.7rem;color:var(--muted)}
 
-        .hero-content {
-            max-width: 600px;
-        }
+/* Contact */
+.contact{background:linear-gradient(135deg,var(--navy),#142947);color:#fff}
+.contact .title{color:#fff}
+.contact .lead{color:#cfd9e8}
+.form-box{background:#fff;color:var(--text);max-width:640px;margin:0 auto;padding:2.2rem;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.form-box label{display:block;font-weight:600;font-size:.88rem;margin-bottom:.3rem;color:var(--navy)}
+.form-box input,.form-box select,.form-box textarea{width:100%;padding:.8rem 1rem;margin-bottom:1.1rem;border:1px solid #cdd5df;border-radius:6px;font:inherit;background:#fff;color:var(--text)}
+.form-box input:focus,.form-box select:focus,.form-box textarea:focus{outline:2px solid var(--cta);border-color:var(--cta)}
+.form-box textarea{height:100px;resize:vertical}
+.form-box .btn{width:100%}
+.choose{font-weight:600;color:var(--navy);text-align:center;margin-bottom:.8rem;font-size:.95rem}
+.send-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+@media(max-width:560px){.send-row{grid-template-columns:1fr}}
+.form-ok{display:none;text-align:center;color:var(--cta);font-weight:600;margin-top:1rem}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:0 0 1.4rem;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font-size:.85rem;color:var(--muted);background:var(--bg);border-radius:8px;padding:.7rem;text-align:center}
+.steps li::before{content:counter(s);display:block;width:24px;height:24px;line-height:24px;margin:0 auto .3rem;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:.8rem}
+.privacy{font-size:.82rem;color:var(--muted);text-align:center;margin-top:.9rem}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem 2rem;margin-top:2rem;font-size:.95rem}
+.chips a,.chips span{color:#e6edf7;text-decoration:none}
+.chips a:hover{color:var(--gold)}
 
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            line-height: 1.2;
-        }
+/* Footer */
+footer{background:var(--navy);color:#b9c6da;text-align:center;padding:2rem 5%;font-size:.82rem;border-top:3px solid var(--gold)}
+footer strong{color:#fff}
+footer .motto2{display:block;color:var(--gold);letter-spacing:3px;font-weight:700;font-size:.75rem;margin-bottom:.6rem}
 
-        .hero h1 span {
-            color: #2ecc71;
-        }
+/* Floating WhatsApp */
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:1100;width:58px;height:58px;border-radius:50%;background:var(--cta);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:transform .2s}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
 
-        .hero p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            opacity: 0.9;
-        }
+/* Mobile menu button + cta inside menu (hidden on desktop) */
+.menu-btn{display:none;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:6px;width:42px;height:38px;cursor:pointer;padding:0;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.menu-btn span{display:block;width:20px;height:2px;background:#fff;transition:transform .2s,opacity .2s}
+.menu-btn.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0}
+.menu-btn.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.nav-links .menu-cta{display:none}
+img{max-width:100%}
+body{overflow-x:hidden}
+h1,h2,h3,p,li{overflow-wrap:break-word}
+.hero h1{font-size:clamp(1.9rem,5vw,2.8rem)}
+.title{font-size:clamp(1.55rem,4vw,2rem)}
 
-        .badge {
-            display: inline-block;
-            background: #2ecc71;
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-        }
+/* Mid-size desktops: drop nav WhatsApp button, floating one remains */
+@media(max-width:1380px) and (min-width:1241px){.nav-right .btn-ghost{display:none}}
 
-        .cta-buttons {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .btn {
-            padding: 0.8rem 2rem;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .btn-primary {
-            background: #2ecc71;
-            color: white;
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: white;
-            border: 2px solid white;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-
-        /* About Section */
-        .about {
-            padding: 5rem 10%;
-            background: #f8f9fa;
-        }
-
-        .section-title {
-            font-size: 2rem;
-            color: #1a5276;
-            margin-bottom: 2rem;
-            text-align: center;
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .about-text p {
-            margin-bottom: 1rem;
-            color: #555;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.5rem;
-        }
-
-        .stat-card {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 10px;
-            text-align: center;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: #1a5276;
-        }
-
-        .stat-label {
-            color: #777;
-            font-size: 0.9rem;
-        }
-
-        /* Services Section */
-        .services {
-            padding: 5rem 10%;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-        }
-
-        .service-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-            border-top: 4px solid #2ecc71;
-        }
-
-        .service-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .service-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .service-card h3 {
-            color: #1a5276;
-            margin-bottom: 0.5rem;
-        }
-
-        .service-card p {
-            color: #666;
-            font-size: 0.95rem;
-        }
-
-        /* Portfolio Section */
-        .portfolio {
-            padding: 5rem 10%;
-            background: #f8f9fa;
-        }
-
-        .portfolio-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-        }
-
-        .portfolio-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
-        }
-
-        .portfolio-image {
-            height: 200px;
-            background: linear-gradient(135deg, #1a5276, #2c3e50);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 3rem;
-        }
-
-        .portfolio-content {
-            padding: 1.5rem;
-        }
-
-        .portfolio-content h3 {
-            color: #1a5276;
-            margin-bottom: 0.5rem;
-        }
-
-        .portfolio-tags {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-            margin-top: 1rem;
-        }
-
-        .tag {
-            background: #e8f5e9;
-            color: #2e7d32;
-            padding: 0.3rem 0.8rem;
-            border-radius: 15px;
-            font-size: 0.8rem;
-        }
-
-        /* Contact Section */
-        .contact {
-            padding: 5rem 10%;
-            background: linear-gradient(135deg, #1a5276 0%, #2c3e50 100%);
-            color: white;
-        }
-
-        .contact .section-title {
-            color: white;
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-        }
-
-        .contact-info p {
-            margin-bottom: 1rem;
-            opacity: 0.9;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .contact-form input,
-        .contact-form textarea {
-            width: 100%;
-            padding: 1rem;
-            margin-bottom: 1rem;
-            border: none;
-            border-radius: 5px;
-            font-family: inherit;
-        }
-
-        .contact-form textarea {
-            height: 150px;
-            resize: vertical;
-        }
-
-        .contact-form button {
-            background: #2ecc71;
-            color: white;
-            padding: 1rem 2rem;
-            border: none;
-            border-radius: 5px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-
-        .contact-form button:hover {
-            background: #27ae60;
-        }
-
-        /* Footer */
-        footer {
-            background: #1a252f;
-            color: white;
-            text-align: center;
-            padding: 2rem;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .about-grid,
-            .services-grid,
-            .portfolio-grid,
-            .contact-grid {
-                grid-template-columns: 1fr;
-            }
-
-            nav ul {
-                display: none;
-            }
-        }
-    </style>
+/* Tablet & small laptop */
+@media(max-width:1240px){
+  .menu-btn{display:flex}
+  .nav-right .btn-sm.hide-sm{display:none}
+  .nav-links{display:none;position:fixed;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--navy);padding:.5rem 5% 1.2rem;box-shadow:0 12px 24px rgba(0,0,0,.25);max-height:calc(100vh - 68px);overflow-y:auto}
+  .nav-links.open{display:flex}
+  .nav-links li{border-bottom:1px solid rgba(255,255,255,.12)}
+  .nav-links a{display:block;padding:.95rem 0;font-size:1rem}
+  .nav-links .menu-cta{display:block;border:0;padding-top:1rem}
+  .nav-links .menu-cta a{background:var(--cta);color:#fff;text-align:center;border-radius:6px;font-weight:600}
+}
+@media(max-width:960px){
+  section.block{padding:4rem 0}
+  .hero{padding-top:110px}
+  .hero-grid,.about-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-grid > div:first-child{text-align:center}
+  .hero p.sub{margin-left:auto;margin-right:auto}
+  .cta-row{justify-content:center}
+  .portrait{margin:0 auto;max-width:320px}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}
+  .tier.featured{transform:none}
+  .tier.featured:hover{transform:translateY(-4px)}
+  .trust-strip li{border-right:0;padding:.15rem 1rem}
+}
+/* Phones */
+@media(max-width:560px){
+  html{scroll-padding-top:68px}
+  .wrap{padding:0 16px}
+  nav .wrap{height:62px;gap:.5rem}
+  .nav-links{top:62px;max-height:calc(100vh - 62px)}
+  .nav-right .btn-sm:not(.hide-sm){display:none}
+  .brand{font-size:.88rem;letter-spacing:1px}
+  .lang button{padding:.4rem .7rem}
+  .hero{padding-top:92px}
+  .motto{font-size:.7rem;letter-spacing:2px}
+  .hero p.sub{font-size:1rem}
+  .cta-row{flex-direction:column}
+  .cta-row .btn{width:100%}
+  .trust-strip ul{flex-direction:column;align-items:center;padding:.8rem 0}
+  .trust-strip li{font-size:.84rem;text-align:center}
+  .trust-bar{font-size:.8rem;line-height:1.7}
+  .trust-bar span{display:block;font-size:0;height:.45rem}
+  .trust-bar{padding:.8rem 16px}
+  section.block{padding:3rem 0}
+  .lead{margin-bottom:2rem}
+  .g4{grid-template-columns:1fr}
+  .card{padding:1.4rem}
+  .symptom p{font-size:1rem}
+  .metric .big{font-size:2.2rem}
+  .steps{grid-template-columns:1fr}
+  .steps li{text-align:left;display:flex;align-items:center;gap:.7rem}
+  .steps li::before{margin:0;flex:none}
+  .form-box{padding:1.4rem}
+  .send-row{grid-template-columns:1fr}
+  .chips{flex-direction:column;align-items:center;text-align:center;gap:.6rem}
+  .chips a{word-break:break-all}
+  .wa-float{width:52px;height:52px;right:14px;bottom:14px}
+  .wa-float svg{width:27px;height:27px}
+  footer{font-size:.78rem;padding:1.6rem 16px}
+}
+</style>
 </head>
 <body>
-    <nav>
-        <div class="logo">PMP<span>Pro</span></div>
-        <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
-            <li><a href="#contact">Contact</a></li>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="brand">SOLVER <b>ADVISORY</b></a>
+    <ul class="nav-links">
+      <li><a href="#services" data-i18n="nav_services">Services</a></li>
+      <li><a href="#about" data-i18n="nav_about">About</a></li>
+      <li><a href="#why" data-i18n="nav_track">Why Us</a></li>
+      <li><a href="#tiers" data-i18n="nav_tiers">How We Work</a></li>
+      <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
+      <li class="menu-cta"><a href="#contact" data-i18n="nav_cta">Book Discovery Call</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="active">EN</button>
+        <button type="button" data-lang="bm">BM</button>
+      </div>
+      <a href="#contact" class="btn btn-cta btn-sm" data-i18n="nav_cta">Book Discovery Call</a>
+      <a href="https://wa.me/601113138356?text=Hi%2C%20I%20would%20like%20to%20schedule%20a%20diagnostic%20call" class="btn btn-ghost btn-sm hide-sm" target="_blank" rel="noopener">WhatsApp</a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="motto">People | Project | Process</span>
+      <h1 data-i18n-html="h1">Teams in Conflict. Projects Running Late. <em>We Fix the Root Cause.</em></h1>
+      <p class="sub" data-i18n="sub">When departments blame each other and work slips behind schedule, the real problem is usually unclear ownership, broken communication and weak controls. Solver Advisory helps CEOs, Managing Directors, Operations Heads and business owners across Malaysia, online or on-site, find what is really going wrong and get their people working together again.</p>
+      <div class="cta-row">
+        <a href="#contact" class="btn btn-cta" data-i18n="cta1">Schedule a 20-Min Discovery Call</a>
+        <a href="https://wa.me/601113138356?text=Hi%2C%20I%20would%20like%20to%20schedule%20a%20diagnostic%20call" class="btn btn-ghost" target="_blank" rel="noopener" data-i18n="cta2">Chat on WhatsApp</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <img src="portrait.png" alt="Sakinah, PMP, Professional Advisor at Solver Advisory">
+      <div class="cap"><strong>Sakinah, PMP®</strong><span data-i18n="role">Professional Advisor</span></div>
+    </div>
+  </div>
+  <div class="trust-strip">
+    <div class="wrap">
+      <ul>
+        <li>PMP® Certified</li>
+        <li data-i18n="strip2">ISO 9001:2015 Internal Auditor &amp; Lead QMR</li>
+        <li data-i18n="strip3">Certified Body Language Analyst</li>
+        <li data-i18n="strip4">11+ Years Cross-Sector Experience</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<div class="trust-bar" data-i18n-html="trustbar">11 Years Hands-On Experience <span>•</span> Led a 4-Year ISO 9001:2015 Lifecycle with 0 Major Non-Conformities <span>•</span> SSM Registered (RA0140772-H)</div>
+
+<section class="block alt" id="symptoms">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="sy_eyebrow">Be Honest With Yourself</span>
+    <h2 class="title" data-i18n="sy_title">Does This Sound Familiar?</h2>
+    <p class="lead" data-i18n="sy_lead">If you nodded at any of these, we should talk. Tap the one closest to your situation.</p>
+    <div class="grid g4">
+      <a href="#contact" class="card symptom" data-challenge="Delayed Project">
+        <span class="q">“</span>
+        <p data-i18n="sy1">My project is months late and the vendor keeps blaming us.</p>
+        <span class="go" data-i18n="sy_go">This is me →</span>
+      </a>
+      <a href="#contact" class="card symptom" data-challenge="ISO 9001:2015 Practice & SOPs">
+        <span class="q">“</span>
+        <p data-i18n="sy2">We follow ISO 9001:2015 on paper, but our daily practice doesn't match our procedures.</p>
+        <span class="go" data-i18n="sy_go">This is me →</span>
+      </a>
+      <a href="#contact" class="card symptom" data-challenge="Team or Vendor Conflict">
+        <span class="q">“</span>
+        <p data-i18n="sy3">Two teams aren't cooperating and it's blocking delivery.</p>
+        <span class="go" data-i18n="sy_go">This is me →</span>
+      </a>
+      <a href="#contact" class="card symptom" data-challenge="Executive Advisory">
+        <span class="q">“</span>
+        <p data-i18n="sy4">I can't tell what's really happening across my projects, and I need a second opinion.</p>
+        <span class="go" data-i18n="sy_go">This is me →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="services">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="s2_eyebrow">What We Do</span>
+    <h2 class="title" data-i18n="s2_title">Core Advisory Pillars</h2>
+    <div class="grid g4" style="margin-top:3rem">
+<article class="card pillar">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#1B365D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38c8 0 6-14 14-14s6 12 14 12 6-18 8-24"/><path d="M34 12h8v8" stroke="#B68D40"/><circle cx="6" cy="38" r="2.5" fill="#B68D40" stroke="none"/></svg>
+        <h3 data-i18n="p1_t">Project Recovery &amp; Close-Out</h3>
+        <p data-i18n="p1_d">Find out why the project is stuck, reset a realistic schedule, align vendors and teams, and drive it through to formal handover and sign-off.</p>
+        <a href="#contact" class="for" data-challenge="Delayed Project"><span data-i18n="for1">Best for: projects running late</span> →</a>
+      </article>
+<article class="card pillar">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#1B365D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l15 6v11c0 10-6.5 17-15 21C15.5 39 9 32 9 22V11z"/><path d="M17 24l5 5 9-10" stroke="#B68D40"/></svg>
+        <h3 data-i18n="p2_t">ISO 9001:2015 Practice Review &amp; SOPs</h3>
+        <p data-i18n="p2_d">Check whether your team really follows your ISO 9001:2015 procedures in daily work. Internal practice reviews, SOP drafting and clean-up, and root-cause follow-up on findings. We support your internal practice and do not issue ISO certification.</p>
+        <a href="#contact" class="for" data-challenge="ISO 9001:2015 Practice & SOPs"><span data-i18n="for2">Best for: checking your ISO practice</span> →</a>
+      </article>
+      <article class="card pillar">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#1B365D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10h20a3 3 0 013 3v10a3 3 0 01-3 3H15l-6 5v-5H6a3 3 0 01-3-3V13a3 3 0 013-3z"/><path d="M22 28v3a3 3 0 003 3h8l6 5v-5h2a3 3 0 003-3V21a3 3 0 00-3-3h-6" stroke="#B68D40"/></svg>
+        <h3 data-i18n="p3_t">Conflict &amp; Behavioral Advisory</h3>
+        <p data-i18n="p3_d">Neutral, confidential mediation between people and departments, with interviews and communication assessment to uncover what is really driving the friction.</p>
+        <a href="#contact" class="for" data-challenge="Team or Vendor Conflict"><span data-i18n="for3">Best for: teams that aren't cooperating</span> →</a>
+      </article>
+      <article class="card pillar">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#1B365D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6v36h36"/><rect x="13" y="26" width="6" height="12"/><rect x="23" y="19" width="6" height="19"/><rect x="33" y="12" width="6" height="26"/><path d="M12 20l9-7 8 3 10-9" stroke="#B68D40"/></svg>
+        <h3 data-i18n="p4_t">Project Visibility &amp; Advisory Support</h3>
+        <p data-i18n="p4_d">Get a clear picture of where your projects and teams really stand, with simple progress tracking, easy-to-read reports, and a trusted 1-on-1 sounding board whenever you need a second opinion.</p>
+        <a href="#contact" class="for" data-challenge="Executive Advisory"><span data-i18n="for4">Best for: when you need a clear picture</span> →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="about">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="ab_eyebrow">About Us</span>
+    <h2 class="title" data-i18n="ab_title">Practical Advice, Not Just Theory</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p data-i18n="ab_p1">Solver Advisory was founded to tackle the two main causes of project failure: broken operational controls and unresolved human conflict.</p>
+        <p data-i18n="ab_p2">Solver Advisory is led by Sakinah, PMP®, a project management professional with a background in engineering and IT, now applying the same discipline to businesses in other fields.</p>
+        <p class="spec-h" data-i18n="spec_h">Her specialty</p>
+        <ul class="specs">
+          <li data-i18n="sp1">Projects</li>
+          <li data-i18n="sp2">Management</li>
+          <li data-i18n="sp3">People</li>
+          <li data-i18n="sp4">Process</li>
+          <li data-i18n="sp5">Project Close-Out</li>
+          <li data-i18n="sp6">Conflict Resolution</li>
         </ul>
-    </nav>
-
-    <section class="hero">
-        <div class="hero-content">
-            <div class="badge">PMP Certified | Freelance PM</div>
-            <h1>Delivering Projects <span>On Time</span> & On Budget</h1>
-            <p>Experienced project manager helping businesses achieve their goals through structured planning, agile methodologies, and expert execution.</p>
-            <div class="cta-buttons">
-                <a href="#contact" class="btn btn-primary">Get In Touch</a>
-                <a href="#portfolio" class="btn btn-secondary">View Work</a>
-            </div>
+        <div class="philo">
+          <strong data-i18n="ph_t">Our Philosophy: Clarity Over Chaos</strong>
+          <p data-i18n="ph_d">We bridge technical execution with human dynamics. Instead of imposing heavy theory, we find the root bottleneck quickly, set up practical controls, and give teams clear ownership so improvements stick.</p>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <section class="about" id="about">
-        <h2 class="section-title">About Me</h2>
-        <div class="about-grid">
-            <div class="about-text">
-                <p>I am a PMP-certified project manager with over 10 years of experience leading cross-functional teams and delivering complex projects across various industries.</p>
-                <p>As a freelance consultant, I partner with startups, SMEs, and enterprises to streamline operations, implement project management frameworks, and drive successful outcomes.</p>
-                <p>My approach combines traditional PM methodologies with agile practices to adapt to each client's unique needs.</p>
-            </div>
-            <div class="stats">
-                <div class="stat-card">
-                    <div class="stat-number">10+</div>
-                    <div class="stat-label">Years Experience</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">50+</div>
-                    <div class="stat-label">Projects Delivered</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">30+</div>
-                    <div class="stat-label">Happy Clients</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">98%</div>
-                    <div class="stat-label">Success Rate</div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="block" id="why">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="s4_eyebrow">Why Solver Advisory</span>
+    <h2 class="title" data-i18n="s4_title">A Practical, Neutral Approach</h2>
+    <div class="grid g3" style="margin-top:3rem">
+      <div class="card metric">
+        <div class="big">1</div>
+        <h3 data-i18n="m1_t">Root Cause First</h3>
+        <p data-i18n="m1_d">We look for what is really behind the delays and conflict before suggesting any fix, so you solve the cause and not just the symptom.</p>
+      </div>
+      <div class="card metric">
+        <div class="big">2</div>
+        <h3 data-i18n="m2_t">Practical, Not Theory</h3>
+        <p data-i18n="m2_d">Simple controls and clear ownership that your team can actually keep using after we step back.</p>
+      </div>
+      <div class="card metric">
+        <div class="big">3</div>
+        <h3 data-i18n="m3_t">Confidential &amp; Neutral</h3>
+        <p data-i18n="m3_d">Private conversations, no taking sides, and a mutual NDA available before you share anything sensitive.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <section class="services" id="services">
-        <h2 class="section-title">Services</h2>
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="service-icon">📋</div>
-                <h3>Project Planning</h3>
-                <p>Comprehensive project plans including scope, schedule, budget, and resource allocation.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">🔄</div>
-                <h3>Agile Implementation</h3>
-                <p>Transition teams to Scrum or Kanban with training and ongoing support.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">📊</div>
-                <h3>Risk Management</h3>
-                <p>Identify, assess, and mitigate project risks to ensure smooth delivery.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">👥</div>
-                <h3>Team Leadership</h3>
-                <p>Build and lead high-performing teams through effective communication and coaching.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">📈</div>
-                <h3>Process Optimization</h3>
-                <p>Streamline workflows and implement best practices for efficiency.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">🎯</div>
-                <h3>Stakeholder Management</h3>
-                <p>Align stakeholders and ensure clear communication throughout the project lifecycle.</p>
-            </div>
-        </div>
-    </section>
+<section class="block alt" id="tiers">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="s3_eyebrow">Choose Your Engagement</span>
+    <h2 class="title" data-i18n="s3_title">How We Work: 3 Engagement Tiers</h2>
+    <p class="lead" data-i18n="s3_lead">Not sure where to begin? Start with Tier 1. It's a short, fixed-scope first step, and the fee is credited if you continue.</p>
+    <div class="grid g3">
+      <article class="card tier featured">
+        <span class="start" data-i18n="start">Start here</span>
+        <span class="tag">Tier 1</span>
+        <h3 data-i18n="t1_t">Diagnostic &amp; Roadmap</h3>
+        <span class="dur" data-i18n="t1_dur">1–3 Weeks, Fixed Scope</span>
+        <p data-i18n="t1_d">Confidential staff and vendor interviews, document review, a schedule or ISO 9001:2015 practice review, root-cause findings, a written report, and a 90-day action plan.</p>
+        <div class="note" data-i18n="t1_n">100% credited if upgraded to Tier 2 within 14 days.</div>
+        <a href="#contact" class="btn btn-cta" data-i18n="t_cta">Request Confidential Call</a>
+      </article>
+      <article class="card tier">
+        <span class="tag">Tier 2</span>
+        <h3 data-i18n="t2_t">Hands-On Implementation</h3>
+        <span class="dur" data-i18n="t2_dur">2–3+ Months, Milestone-Based</span>
+        <p data-i18n="t2_d">Hands-on work alongside your team: fixing delayed projects to sign-off, building ISO SOPs and trackers, running alignment workshops, or leading workplace mediation.</p>
+        <a href="#contact" class="btn btn-outline" data-i18n="t_cta">Request Confidential Call</a>
+      </article>
+      <article class="card tier">
+        <span class="tag">Tier 3</span>
+        <h3 data-i18n="t3_t">Advisory Retainer</h3>
+        <span class="dur" data-i18n="t3_dur">Monthly / Hourly</span>
+        <p data-i18n="t3_d">A priority 1-on-1 sounding board for leaders: escalation strategy, board preparation, stakeholder negotiation, and steady review of PMO, quality and KPIs.</p>
+        <a href="#contact" class="btn btn-outline" data-i18n="t_cta">Request Confidential Call</a>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <section class="portfolio" id="portfolio">
-        <h2 class="section-title">Featured Projects</h2>
-        <div class="portfolio-grid">
-            <div class="portfolio-card">
-                <div class="portfolio-image">🏦</div>
-                <div class="portfolio-content">
-                    <h3>Digital Banking Platform</h3>
-                    <p>Led the launch of a mobile banking app serving 100K+ users. Delivered 3 months ahead of schedule.</p>
-                    <div class="portfolio-tags">
-                        <span class="tag">Agile</span>
-                        <span class="tag">FinTech</span>
-                        <span class="tag">$2M Budget</span>
-                    </div>
-                </div>
-            </div>
-            <div class="portfolio-card">
-                <div class="portfolio-image">🏥</div>
-                <div class="portfolio-content">
-                    <h3>Healthcare System Migration</h3>
-                    <p>Managed the migration of legacy systems to cloud infrastructure with zero downtime.</p>
-                    <div class="portfolio-tags">
-                        <span class="tag">Waterfall</span>
-                        <span class="tag">Healthcare</span>
-                        <span class="tag">$5M Budget</span>
-                    </div>
-                </div>
-            </div>
-            <div class="portfolio-card">
-                <div class="portfolio-image">🛒</div>
-                <div class="portfolio-content">
-                    <h3>E-Commerce Platform Redesign</h3>
-                    <p>Redesigned customer journey resulting in 40% increase in conversions.</p>
-                    <div class="portfolio-tags">
-                        <span class="tag">Scrum</span>
-                        <span class="tag">Retail</span>
-                        <span class="tag">$800K Budget</span>
-                    </div>
-                </div>
-            </div>
-            <div class="portfolio-card">
-                <div class="portfolio-image">🏗️</div>
-                <div class="portfolio-content">
-                    <h3>Smart Building IoT Implementation</h3>
-                    <p>Deployed IoT sensors across 5 buildings, reducing energy costs by 25%.</p>
-                    <div class="portfolio-tags">
-                        <span class="tag">Hybrid</span>
-                        <span class="tag">Construction</span>
-                        <span class="tag">$1.5M Budget</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="block" id="faq">
+  <div class="wrap">
+    <span class="eyebrow">FAQ</span>
+    <h2 class="title" data-i18n="faq_title">Common Questions</h2>
+    <div class="faq" style="margin-top:3rem">
+      <details><summary data-i18n="q1">How fast will you respond?</summary><p data-i18n="a1">Direct, confidential response within 1 business day.</p></details>
+      <details><summary data-i18n="q2">Can we sign an NDA first?</summary><p data-i18n="a2">Yes. A mutual NDA is available before you share any sensitive files.</p></details>
+      <details><summary data-i18n="q3">What if I start with the Diagnostic and want to continue?</summary><p data-i18n="a3">The Tier 1 fee is 100% credited if you upgrade to Tier 2 within 14 days.</p></details>
+      <details><summary data-i18n="q4">Where do you work?</summary><p data-i18n="a4">Across Malaysia. Sessions can be held by video or phone call, so location is not a barrier, and on-site visits can be arranged when needed.</p></details>
+      <details><summary data-i18n="q6">Do you issue ISO certification?</summary><p data-i18n="a6">No. Solver Advisory is not a certification body. We help you review and improve your internal ISO 9001:2015 practice and SOPs. Certification itself is issued by an accredited certification body.</p></details>
+      <details><summary data-i18n="q5">Which industries do you work with?</summary><p data-i18n="a5">Any organization with projects and teams. Delays, unclear ownership and internal conflict happen in every industry, and the approach is the same: find the root cause, then fix it together with your people.</p></details>
+    </div>
+  </div>
+</section>
 
-    <section class="contact" id="contact">
-        <h2 class="section-title">Let's Work Together</h2>
-        <div class="contact-grid">
-            <div class="contact-info">
-                <p>Ready to bring structure and success to your next project? Let's discuss how I can help.</p>
-                <div class="contact-item">
-                    <span>📧</span>
-                    <span>hello@pmppro.com</span>
-                </div>
-                <div class="contact-item">
-                    <span>📱</span>
-                    <span>+1 (555) 123-4567</span>
-                </div>
-                <div class="contact-item">
-                    <span>📍</span>
-                    <span>Available Worldwide (Remote)</span>
-                </div>
-            </div>
-            <form class="contact-form">
-                <input type="text" placeholder="Your Name" required>
-                <input type="email" placeholder="Your Email" required>
-                <input type="text" placeholder="Project Type">
-                <textarea placeholder="Tell me about your project..." required></textarea>
-                <button type="submit">Send Message</button>
-            </form>
-        </div>
-    </section>
+<section class="block contact" id="contact">
+  <div class="wrap">
+    <h2 class="title" data-i18n="s5_title">Let's Diagnose Your Bottleneck</h2>
+    <p class="lead" data-i18n="s5_sub">Direct, confidential response within 1 business day. Mutual NDA available prior to sharing sensitive files.</p>
+    <form class="form-box" id="leadForm">
+      <ol class="steps">
+        <li data-i18n="n1">We reply within 1 business day</li>
+        <li data-i18n="n2">20-minute call to understand your issue</li>
+        <li data-i18n="n3">You get a clear recommendation, no obligation</li>
+      </ol>
+      <label for="f1" data-i18n="f1">Your Name &amp; Role</label>
+      <input id="f1" name="name_role" type="text" required>
+      <label for="f2" data-i18n="f2">Company Name &amp; Phone / WhatsApp</label>
+      <input id="f2" name="company_phone" type="text" required>
+      <label for="f3" data-i18n="f3">Primary Challenge</label>
+      <select id="f3" name="challenge" required>
+        <option value="" data-i18n="o0">Select one…</option>
+        <option value="Delayed Project" data-i18n="o1">Delayed Project</option>
+        <option value="ISO 9001:2015 Practice & SOPs" data-i18n="o2">ISO 9001:2015 Practice &amp; SOPs</option>
+        <option value="Team or Vendor Conflict" data-i18n="o3">Team or Vendor Conflict</option>
+        <option value="Executive Advisory" data-i18n="o4">Executive Advisory</option>
+      </select>
+      <label for="f4" data-i18n="f4">Brief Note (Optional)</label>
+      <textarea id="f4" name="note"></textarea>
+      <p class="choose" data-i18n="choose">Request a confidential call. Choose how you'd like to send:</p>
+      <div class="send-row">
+        <button type="submit" class="btn btn-cta" id="sendWa" data-i18n="send_wa">Send via WhatsApp</button>
+        <button type="button" class="btn btn-outline" id="sendEmail" data-i18n="send_em">Send via Email</button>
+      </div>
+      <p class="privacy" data-i18n="priv">🔒 Everything you share stays confidential. A mutual NDA is available before you send any sensitive files.</p>
+      <div class="form-ok" id="formOk" data-i18n="ok">Thank you. Your message is ready to send in WhatsApp or your email app. If nothing opened, please write to solver.advisoryservices@gmail.com</div>
+    </form>
+    <div class="chips">
+      <a href="mailto:solver.advisoryservices@gmail.com">✉ solver.advisoryservices@gmail.com</a>
+      <a href="https://wa.me/601113138356" target="_blank" rel="noopener">📱 +6011-1313 8356</a>
+      <span data-i18n="loc">📍 Across Malaysia (Remote / On-Site)</span>
+    </div>
+  </div>
+</section>
 
-    <footer>
-        <p>&copy; 2026 PMP Freelance Consultant. All rights reserved.</p>
-    </footer>
+<footer>
+  <span class="motto2">PEOPLE | PROJECT | PROCESS</span>
+  <p><strong>SOLVER ADVISORY SERVICES</strong> (SSM Reg. No: 202603282121 / RA0140772-H) | MSIC 70201, 70202, 70203, 70209, 74905 | <span data-i18n="legal">Management &amp; Quality Advisory Services (Non-BEM Statutory Engineering Practice)</span> | PDPA 2010 Compliant</p>
+</footer>
+
+<a class="wa-float" href="https://wa.me/601113138356?text=Hi%2C%20I%20would%20like%20to%20schedule%20a%20diagnostic%20call" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.8 1.5 5.6 1.5 7 0 12.6-5.6 12.6-12.5S23 3 16 3zm0 22.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.400 1.200 1.200-4.300-.3-.4a10 10 0 01-1.500-5.300C5.600 9.900 10.300 5.300 16 5.300s10.400 4.600 10.400 10.200S21.700 25.800 16 25.800zm5.700-7.500c-.3-.2-1.800-.9-2.100-1-.3-.1-.5-.2-.7.200-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.2-1.300-.5-2.500-1.500-.9-.8-1.500-1.800-1.700-2.100-.2-.3 0-.5.100-.6l.5-.5c.2-.2.200-.3.300-.5.100-.2.100-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1.100 1.100-1.100 2.600s1.100 3 1.300 3.200c.2.200 2.200 3.300 5.300 4.600.7.300 1.300.5 1.800.7.700.2 1.400.2 2 .1.600-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400-.1-.1-.3-.2-.6-.4z"/></svg>
+</a>
+
+<script>
+const T = {
+ bm:{
+  nav_services:"Perkhidmatan", nav_about:"Tentang Kami", nav_track:"Mengapa Kami", nav_tiers:"Cara Kami Bekerja", nav_faq:"Soalan Lazim", nav_cta:"Tempah Panggilan",
+  h1:"Pasukan Berkonflik. Projek Lewat. <em>Kami Selesaikan Punca Sebenar.</em>",
+  sub:"Apabila jabatan saling menyalahkan dan kerja ketinggalan jadual, puncanya biasanya pemilikan tugas yang tidak jelas, komunikasi yang rosak dan kawalan yang lemah. Solver Advisory membantu CEO, Pengarah Urusan, Ketua Operasi dan pemilik perniagaan di seluruh Malaysia, secara dalam talian atau di tapak, mencari punca sebenar dan menyatukan semula pasukan mereka.",
+  cta1:"Jadualkan Panggilan Penemuan 20 Minit", cta2:"Sembang di WhatsApp", role:"Penasihat Profesional",
+  strip2:"Juruaudit Dalaman ISO 9001:2015 & Lead QMR", strip3:"Penganalisis Bahasa Badan Bertauliah", strip4:"11+ Tahun Pengalaman Merentas Sektor",
+  trustbar:"11 Tahun Pengalaman Hands-On <span>•</span> Mengetuai Kitaran ISO 9001:2015 4 Tahun dengan 0 Ketidakakuran Major <span>•</span> Berdaftar SSM (RA0140772-H)",
+  sy_eyebrow:"Jujurlah Pada Diri Sendiri", sy_title:"Adakah Ini Kedengaran Biasa?", sy_lead:"Jika anda mengangguk pada mana-mana yang berikut, kita patut berbincang. Tekan yang paling hampir dengan situasi anda.",
+  sy1:"Projek saya lewat berbulan-bulan dan vendor asyik menyalahkan kami.", sy2:"Kami mengikut ISO 9001:2015 di atas kertas, tetapi amalan harian kami tidak sepadan dengan prosedur kami.", sy3:"Dua pasukan tidak bekerjasama dan ia menghalang penyampaian.", sy4:"Saya tidak tahu apa sebenarnya yang berlaku merentas projek saya, dan saya perlukan pendapat kedua.", sy_go:"Ini saya →",
+  s2_eyebrow:"Apa Yang Kami Lakukan", s2_title:"Tonggak Nasihat Utama",
+  p1_t:"Pemulihan Projek & Penutupan", p1_d:"Cari sebab projek tersekat, tetapkan semula jadual yang realistik, selaraskan vendor dan pasukan, dan bawa projek sehingga serah terima dan kelulusan rasmi.", for1:"Sesuai untuk: projek yang lewat",
+  p2_t:"Semakan Amalan ISO 9001:2015 & SOP", p2_d:"Semak sama ada pasukan anda benar-benar mengikut prosedur ISO 9001:2015 dalam kerja harian. Semakan amalan dalaman, penyediaan dan pemurnian SOP, dan tindakan susulan punca masalah bagi dapatan semakan. Kami menyokong amalan dalaman anda dan tidak mengeluarkan pensijilan ISO.", for2:"Sesuai untuk: menyemak amalan ISO anda",
+  p3_t:"Nasihat Konflik & Tingkah Laku", p3_d:"Pengantaraan yang neutral dan sulit antara individu dan jabatan, dengan temu bual dan penilaian komunikasi untuk mengenal pasti punca sebenar geseran.", for3:"Sesuai untuk: pasukan yang tidak bekerjasama",
+  p4_t:"Keterlihatan Projek & Sokongan Nasihat", p4_d:"Dapatkan gambaran jelas tentang kedudukan sebenar projek dan pasukan anda, dengan penjejakan kemajuan yang mudah, laporan yang mudah difahami, dan rakan perbincangan 1-lawan-1 yang dipercayai apabila anda perlukan pendapat kedua.", for4:"Sesuai untuk: apabila anda perlukan gambaran jelas",
+  ab_p2:"Solver Advisory diterajui oleh Sakinah, PMP®, seorang profesional pengurusan projek dengan latar belakang kejuruteraan dan IT, kini menerapkan disiplin yang sama kepada perniagaan dalam bidang lain.",
+  spec_h:"Kepakarannya", sp1:"Projek", sp2:"Pengurusan", sp3:"Manusia", sp4:"Proses", sp5:"Penutupan Projek", sp6:"Penyelesaian Konflik",
+  ab_eyebrow:"Tentang Kami", ab_title:"Nasihat Praktikal, Bukan Sekadar Teori",
+  ab_p1:"Solver Advisory ditubuhkan untuk menangani dua punca utama kegagalan projek: kawalan operasi yang rosak dan konflik manusia yang tidak diselesaikan.",
+  ph_t:"Falsafah Kami: Kejelasan Mengatasi Kekusutan", ph_d:"Kami menghubungkan pelaksanaan teknikal dengan dinamik manusia. Daripada memaksakan teori yang berat, kami mengenal pasti punca kesesakan dengan cepat, menyediakan kawalan praktikal, dan memberi pasukan pemilikan yang jelas supaya penambahbaikan kekal.",
+  s4_eyebrow:"Mengapa Solver Advisory", s4_title:"Pendekatan Praktikal dan Neutral",
+  m1_t:"Punca Sebenar Dahulu", m1_d:"Kami mencari apa yang sebenarnya di sebalik kelewatan dan konflik sebelum mencadangkan sebarang penyelesaian, supaya anda menyelesaikan puncanya dan bukan sekadar gejalanya.",
+  m2_t:"Praktikal, Bukan Teori", m2_d:"Kawalan yang mudah dan pemilikan tugas yang jelas, yang boleh terus digunakan oleh pasukan anda selepas kami berundur.",
+  m3_t:"Sulit & Neutral", m3_d:"Perbualan peribadi, tidak memihak, dan NDA bersama tersedia sebelum anda berkongsi sebarang maklumat sensitif.",
+  s3_eyebrow:"Pilih Penglibatan Anda", s3_title:"Cara Kami Bekerja: 3 Peringkat Penglibatan", s3_lead:"Tidak pasti di mana hendak bermula? Mulakan dengan Peringkat 1. Ia langkah pertama yang singkat dan berskop tetap, dan yuran dikreditkan jika anda meneruskan.",
+  start:"Mula di sini",
+  t1_t:"Diagnostik & Pelan Hala Tuju", t1_dur:"1–3 Minggu, Skop Tetap", t1_d:"Temu bual staf dan vendor secara sulit, semakan dokumen, semakan jadual atau tinjauan amalan ISO 9001:2015, dapatan punca masalah, laporan bertulis, dan pelan tindakan 90 hari.", t1_n:"100% dikreditkan jika dinaik taraf ke Peringkat 2 dalam 14 hari.",
+  t2_t:"Pelaksanaan Secara Langsung", t2_dur:"2–3+ Bulan, Berasaskan Milestone", t2_d:"Kerja secara langsung bersama pasukan anda: membaiki projek lewat sehingga serah terima, membina SOP ISO dan penjejak, mengendalikan bengkel penyelarasan, atau mengetuai pengantaraan tempat kerja.",
+  t3_t:"Retainer Nasihat", t3_dur:"Bulanan / Per Jam", t3_d:"Rakan perbincangan 1-lawan-1 keutamaan untuk pemimpin: strategi eskalasi, persediaan lembaga, rundingan pihak berkepentingan, dan semakan berterusan PMO, kualiti dan KPI.",
+  t_cta:"Mohon Panggilan Sulit",
+  faq_title:"Soalan Lazim",
+  q1:"Berapa cepat anda akan membalas?", a1:"Maklum balas terus dan sulit dalam 1 hari bekerja.",
+  q2:"Bolehkah kita menandatangani NDA dahulu?", a2:"Boleh. NDA bersama tersedia sebelum anda berkongsi sebarang fail sensitif.",
+  q3:"Bagaimana jika saya mulakan dengan Diagnostik dan mahu meneruskan?", a3:"Yuran Peringkat 1 dikreditkan 100% jika anda naik taraf ke Peringkat 2 dalam 14 hari.",
+  q4:"Di mana anda bekerja?", a4:"Di seluruh Malaysia. Sesi boleh diadakan melalui panggilan video atau telefon, jadi lokasi bukan penghalang, dan lawatan ke tapak boleh diatur apabila perlu.",
+  q5:"Industri apa yang anda layani?", a5:"Mana-mana organisasi yang mempunyai projek dan pasukan. Kelewatan, pemilikan tugas yang tidak jelas dan konflik dalaman berlaku dalam setiap industri, dan pendekatannya sama: cari punca sebenar, kemudian selesaikannya bersama pasukan anda.",
+  q6:"Adakah anda mengeluarkan pensijilan ISO?", a6:"Tidak. Solver Advisory bukan badan pensijilan. Kami membantu anda menyemak dan menambah baik amalan dalaman ISO 9001:2015 dan SOP anda. Pensijilan itu sendiri dikeluarkan oleh badan pensijilan yang diakreditasi.",
+  s5_title:"Mari Diagnosis Kesesakan Anda", s5_sub:"Maklum balas terus dan sulit dalam 1 hari bekerja. NDA bersama tersedia sebelum perkongsian fail sensitif.",
+  n1:"Kami membalas dalam 1 hari bekerja", n2:"Panggilan 20 minit untuk memahami isu anda", n3:"Anda terima cadangan yang jelas, tanpa sebarang komitmen",
+  f1:"Nama & Jawatan Anda", f2:"Nama Syarikat & No. Telefon / WhatsApp", f3:"Cabaran Utama", f4:"Catatan Ringkas (Pilihan)",
+  o0:"Pilih satu…", o1:"Projek Lewat", o2:"Amalan ISO 9001:2015 & SOP", o3:"Konflik Pasukan atau Vendor", o4:"Nasihat Eksekutif",
+  choose:"Mohon panggilan sulit. Pilih cara anda ingin menghantar:", send_wa:"Hantar melalui WhatsApp", send_em:"Hantar melalui E-mel",
+  priv:"🔒 Semua yang anda kongsi kekal sulit. NDA bersama tersedia sebelum anda menghantar sebarang fail sensitif.",
+  ok:"Terima kasih. Mesej anda sedia dihantar melalui WhatsApp atau aplikasi e-mel anda. Jika tiada yang dibuka, sila tulis ke solver.advisoryservices@gmail.com",
+  loc:"📍 Seluruh Malaysia (Jarak Jauh / Di Tapak)",
+  legal:"Perkhidmatan Nasihat Pengurusan & Kualiti (Bukan Amalan Kejuruteraan Berkanun BEM)"
+ }
+};
+const els=[...document.querySelectorAll('[data-i18n],[data-i18n-html]')];
+els.forEach(e=>{e._en=e.innerHTML});
+function setLang(l){
+  els.forEach(e=>{
+    const k=e.getAttribute('data-i18n')||e.getAttribute('data-i18n-html');
+    e.innerHTML=(l==='bm'&&T.bm[k]!==undefined)?T.bm[k]:e._en;
+  });
+  document.documentElement.lang=l==='bm'?'ms':'en';
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
+  try{localStorage.setItem('lang',l)}catch(_){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+try{const s=localStorage.getItem('lang');if(s==='bm')setLang('bm')}catch(_){}
+
+// Mobile menu
+const menuBtn=document.getElementById('menuBtn'),menu=document.querySelector('.nav-links');
+function setMenu(o){menu.classList.toggle('open',o);menuBtn.classList.toggle('open',o);menuBtn.setAttribute('aria-expanded',o)}
+menuBtn.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+window.addEventListener('resize',()=>{if(innerWidth>1240)setMenu(false)});
+
+// Symptom cards pre-select the matching challenge in the form
+document.querySelectorAll('[data-challenge]').forEach(a=>a.addEventListener('click',()=>{
+  document.getElementById('f3').value=a.dataset.challenge;
+}));
+
+// Two ways to send the same enquiry: WhatsApp or email (visitor still presses send)
+const form=document.getElementById('leadForm');
+function buildMsg(){
+  return 'Hi Solver Advisory, I would like a confidential call.\n'
+    +'Name & role: '+form.name_role.value+'\n'
+    +'Company & phone: '+form.company_phone.value+'\n'
+    +'Challenge: '+form.challenge.value+'\n'
+    +(form.note.value?'Note: '+form.note.value:'');
+}
+function done(){document.getElementById('formOk').style.display='block';form.reset();}
+form.addEventListener('submit',e=>{          // WhatsApp (default button / Enter key)
+  e.preventDefault();
+  window.open('https://wa.me/601113138356?text='+encodeURIComponent(buildMsg()),'_blank','noopener');
+  done();
+});
+document.getElementById('sendEmail').addEventListener('click',()=>{
+  if(!form.reportValidity())return;
+  const url='mailto:solver.advisoryservices@gmail.com?subject='+encodeURIComponent('Confidential call request')
+    +'&body='+encodeURIComponent(buildMsg());
+  window.location.href=url;
+  done();
+});
+</script>
 </body>
 </html>
